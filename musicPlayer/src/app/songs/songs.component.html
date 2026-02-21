@@ -1,0 +1,42 @@
+<div style="max-width: 800px; margin: 40px auto; font-family: Arial;">
+
+  <h1>🎵 My Music Player</h1>
+
+  <!-- Song List -->
+  <div *ngFor="let song of songs"
+       (click)="playSong(song)"
+       style="padding: 15px; margin-bottom: 10px; border-radius: 8px; cursor: pointer;
+              background: #f4f4f4; transition: 0.2s;"
+       onmouseover="this.style.background='#e0e0e0'"
+       onmouseout="this.style.background='#f4f4f4'">
+
+    <strong>{{ song.title }}</strong><br>
+    <small>{{ song.artist }}</small>
+
+  </div>
+
+</div>
+
+
+<!-- Bottom Player -->
+<div *ngIf="currentSong"
+     style="position: fixed; bottom: 0; left: 0; right: 0;
+            background: #181818; color: white;
+            padding: 15px 30px; display: flex;
+            justify-content: space-between; align-items: center;">
+
+  <div>
+    <strong>{{ currentSong.title }}</strong><br>
+    <small>{{ currentSong.artist }}</small>
+  </div>
+
+  <div>
+    <button (click)="resume()"
+            style="padding: 10px 20px; border-radius: 20px;
+                   border: none; background: #1db954; color: white;
+                   cursor: pointer; font-weight: bold;">
+      {{ playing ? 'Pause' : 'Play' }}
+    </button>
+  </div>
+
+</div>
