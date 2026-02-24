@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MusicService } from './music.service';
+import { SongAPI } from './song-api';
 
-describe('MusicService', () => {
-  let service: MusicService;
+describe('SongAPI', () => {
+  let service: SongAPI;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(MusicService);
+    service = TestBed.inject(SongAPI);
   });
 
   it('should be created', () => {

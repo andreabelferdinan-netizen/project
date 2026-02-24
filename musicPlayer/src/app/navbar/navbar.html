@@ -1,0 +1,26 @@
+<nav class="bg-indigo-600 text-white p-4">
+  <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <div class="text-xl font-bold">
+      Music Player
+    </div>
+    
+    @if (user()) {
+      <div class="flex items-center gap-6">
+        <div class="text-sm">
+          <p class="text-gray-100">Welcome</p>
+          <p class="font-semibold">{{ user().name }}</p>
+        </div>
+        <button 
+          (click)="logout()" 
+          [disabled]="loading()"
+          class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-md font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+          @if (loading()) {
+            <span>Logging out...</span>
+          } @else {
+            <span>Logout</span>
+          }
+        </button>
+      </div>
+    }
+  </div>
+</nav>
